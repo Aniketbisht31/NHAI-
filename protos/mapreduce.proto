@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package mapreduce;
+
+service MapReduceService {
+  rpc RegisterWorker (RegisterRequest) returns (RegisterResponse);
+  rpc SendHeartbeat (HeartbeatRequest) returns (HeartbeatResponse);
+  rpc GetTask (GetTaskRequest) returns (GetTaskResponse);
+  rpc ReportTask (ReportTaskRequest) returns (ReportTaskResponse);
+}
+
+message RegisterRequest {
+  string worker_address = 1;
+}
+
+message RegisterResponse {
+  string worker_id = 2; // Wait, let's keep the field tags correct. In the plan it was 1, we can use 1.
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  float cpu_usage = 2;
+  float memory_usage = 3;
+}
+
+message HeartbeatResponse {
+  bool ack = 1;
+  bool terminate = 2;
+}
+
+message GetTaskRequest {
+  string worker_id = 1;
+}
+
+enum TaskType {
+  WAIT = 0;
+  MAP = 1;
+  REDUCE = 2;
+  SHUTDOWN = 3;
+}
+
+message GetTaskResponse {
+  TaskType task_type = 1;
+  string task_id = 2;
+  repeated string input_files = 3;
+  int32 reduce_partitions = 4;
+  int32 partition_id = 5;
+}
+
+message ReportTaskRequest {
+  string worker_id = 1;
+  string task_id = 2;
+  TaskType task_type = 3;
+  bool success = 4;
+  string error_message = 5;
+  repeated string output_files = 6;
+}
+
+message ReportTaskResponse {
+  bool ack = 1;
+}
