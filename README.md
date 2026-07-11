@@ -80,6 +80,7 @@ python run_job.py --workers 3 --reducers 4 --kill-worker
 2. The Master event log detects the heartbeat loss within 4-5 seconds:
    `Worker worker_X heartbeat timeout! Marking DEAD.`
 3. The Master logs task orphaning and redistribution:
-   `Map task map_Y orphaned by dead worker worker_X. Rescheduling.`
-4. The remaining active workers pick up the task.
-5. The job completes successfully, yielding the exact same output counts as the standard run without data loss.
+4. `Map task map_Y orphaned by dead worker worker_X. Rescheduling.`
+5. The remaining active workers pick up the task.
+6. The job completes successfully, yielding the exact same output counts as the standard run without data loss.
+   
